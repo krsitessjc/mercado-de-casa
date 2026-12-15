@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Mercado de Casa 🏡🏠 — Controle de Estoque</title>
+<link rel="icon" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1b7a3d;--green2:#e8f5ec;--orange:#e67e22;--red:#c0392b;--redbg:#fdecea;--bg:#f6f7f4;--card:#fff;--text:#1d2b1f;--muted:#6b7a6e;--border:#e3e8e3;--radius:16px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:170px;font-size:15px;line-height:1.5}
+header{background:var(--green);color:#fff;padding:16px 16px 12px;position:sticky;top:0;z-index:10}
+header h1{font-size:20px;line-height:1.15}
+header p{font-size:13px;opacity:.92;margin-top:4px}
+.stats{display:flex;gap:6px;margin-top:12px}
+.stat{flex:1;background:rgba(255,255,255,.16);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
+.stat:active{transform:scale(.96)}
+.stat.warn{background:rgba(255,190,80,.35)}
+.stat b{display:block;font-size:17px;line-height:1.1}
+.stat span{display:block;font-size:10px;line-height:1.25;opacity:.92;margin-top:2px}
+main{max-width:720px;margin:0 auto;padding:12px}
+main h3{font-size:16px;margin:18px 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{flex:1 1 30%;border:1px solid var(--border);background:#fff;border-radius:999px;padding:10px 8px;font-size:13px;font-weight:700;cursor:pointer;color:#334}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.tab .badge{background:#fff;color:var(--red);border-radius:999px;padding:1px 7px;margin-left:4px;font-size:12px}
+.tab.active .badge{background:#ffdfdf}
+.searchrow{display:flex;gap:8px;margin-bottom:10px}
+.searchrow input,.searchrow select{flex:1;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:15px;background:#fff}
+.searchrow select{flex:0 0 132px}
+.alert{background:#fff3cd;border:1px solid #ffe08a;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.note{background:#fff;border:1px solid var(--border);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.5;color:#43514a}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.card input,.card select{width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;font-size:16px;background:#fff}
+.card .hint{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:4px}
+.card.low{border:2px solid #e74c3c;background:#fffafa}
+.top{display:flex;gap:12px}
+.photo{width:64px;height:64px;border-radius:14px;background:var(--green2);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.info h3{font-size:17px;line-height:1.2}
+.cat{font-size:12px;color:var(--muted);margin:3px 0 6px}
+.qty{font-size:15px}
+.qty b{font-size:18px}
+.qty small{color:var(--muted)}
+.min{font-size:12px;color:var(--muted)}
+.price{font-size:14px;margin-top:4px}
+.price b{color:var(--green)}
+.badge-low{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-top:6px}
+.badge-ok{display:inline-block;background:var(--green2);color:var(--green);font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-top:6px}
+.controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-big{flex:1;min-width:64px;padding:13px 8px;font-size:18px}
+.btn-minus{background:#f1f1f1}
+.btn-plus{background:var(--green);color:#fff}
+.btn-buy{background:var(--orange);color:#fff;flex:1}
+.btn-ghost{background:#eef2ee;color:#222}
+.btn-danger{background:#fdecea;color:var(--red)}
+.btn-primary{background:var(--green);color:#fff;width:100%;padding:15px;font-size:16px}
+.btn-whats{background:#25d366;color:#fff;width:100%;padding:15px;font-size:16px;margin-top:10px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:28px 12px;background:#fff;border:1px dashed var(--border);border-radius:16px;line-height:1.5}
+.fab{position:fixed;left:16px;right:auto;bottom:24px;background:var(--orange);color:#fff;border:none;width:62px;height:62px;border-radius:50%;font-size:32px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 26px}
+.sheet h2{font-size:19px;margin-bottom:12px}
+.sheet label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.sheet input,.sheet select{width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;font-size:16px;background:#fff}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.preview{width:90px;height:90px;border-radius:14px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden;margin-top:6px}
+.preview img{width:100%;height:100%;object-fit:cover}
+.hist{font-size:14px;line-height:1.6}
+.hist li{list-style:none;padding:9px 0;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;gap:8px}
+.up{color:var(--red);font-weight:700}.down{color:var(--green);font-weight:700}
+.footer-actions{display:flex;gap:8px;margin-top:16px}
+.footer-actions button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff;font-weight:700;cursor:pointer}
+.note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1 style="display:flex;align-items:center;gap:12px"><img src="data:image/webp;base64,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" alt="Logo Mercado de Casa" style="width:56px;height:56px;border-radius:14px;flex-shrink:0"> Mercado de Casa</h1>
+  <p>Seu estoque em casa, sem faltar nada na hora de cozinhar.</p>
+  <p id="syncStatus" style="font-size:12px;margin-top:6px;opacity:.95">☁️ Conectando ao banco de dados...</p>
+  <div class="stats">
+    <div class="stat" onclick="showTab('estoque')" title="Ver todos os produtos"><b id="statTotal">0</b><span>produtos</span></div>
+    <div class="stat" onclick="showTab('precisa')" title="Ver o que precisa comprar"><b id="statLow">0</b><span>precisa comprar</span></div>
+    <div class="stat" onclick="showOkList()" title="Em dia = estoque acima do mínimo. Toque para ver a lista"><b id="statOk">0</b><span>em dia*</span></div>
+    <div class="stat warn" onclick="showExpiring()" title="Ver os produtos com validade próxima"><b id="statExp">0</b><span>⏰ vencem em breve</span></div>
+  </div>
+  <p style="font-size:11px;margin-top:6px;opacity:.9">* “Em dia” = estoque acima do mínimo. Validade é o cartão laranja — toque nele para ver o que vence em até 7 dias.</p>
+</header>
+<main>
+  <a href="/mercado-de-casa.apk" download style="display:block;background:#1b7a3d;color:#fff;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:14px;margin-bottom:12px;font-size:16px">📲 Baixar o aplicativo (Android)</a>
+  <div id="feiraBanner" class="hidden" style="background:#1b7a3d;color:#fff;border-radius:14px;padding:14px;margin-bottom:12px;font-size:15px;line-height:1.45">🛒 <b>Hoje é sábado — dia de feira!</b><br>Sua lista “Precisa comprar” já está pronta abaixo. Confira antes de sair de casa.</div>
+  <div class="tabs">
+    <button class="tab active" id="tabEstoque" onclick="showTab('estoque')">📦 Estoque</button>
+    <button class="tab" id="tabPrecisa" onclick="showTab('precisa')">🛒 Precisa comprar <span class="badge" id="badgeLow">0</span></button>
+    <button class="tab" id="tabHistorico" onclick="showTab('historico')">📈 Preços</button>
+    <button class="tab" id="tabListas" onclick="showTab('listas')">📋 Listas</button>
+    <button class="tab" id="tabCompras" onclick="showTab('compras')">📝 Compras <span class="badge" id="badgeCompras">0</span></button>
+  </div>
+
+  <div id="view-estoque">
+    <div class="searchrow">
+      <input id="search" placeholder="🔍 Buscar produto..." oninput="render()">
+      <select id="filterCat" onchange="render()"><option value="">Todas</option></select>
+    </div>
+    <div id="listEstoque"></div>
+  </div>
+
+  <div id="view-precisa" class="hidden">
+    <div class="alert" id="alertPrecisa"></div>
+    <button class="btn-whats" onclick="shareWhatsApp()">📲 Compartilhar lista no WhatsApp</button>
+    <div style="height:12px"></div>
+    <div id="listPrecisa"></div>
+  </div>
+
+  <div id="view-historico" class="hidden">
+    <p class="note">Toque num produto para ver os últimos preços, onde comprou e se subiu ou baixou. O histórico é criado quando você marca uma compra.</p>
+    <div id="listHistorico"></div>
+  </div>
+
+  <div id="view-listas" class="hidden">
+    <p class="note">A <b>lista semanal</b> é só para perecíveis e hortifruti (frutas, verduras, legumes e o que vence em até 7 dias) — é a feira de sábado. A <b>lista de 15 dias</b> é para o restante da despensa, e a <b>lista de 30 dias</b> para os itens que duram o mês. As quantidades sugeridas usam o seu ritmo de consumo.</p>
+    <h3 style="margin:12px 0 8px">📅 Lista semanal — só perecíveis e hortifruti</h3>
+    <button class="btn-whats" style="margin:0 0 10px" onclick="shareList('semanal')">📲 Compartilhar lista semanal no WhatsApp</button>
+    <div id="listSemanal"></div>
+    <h3 style="margin:16px 0 8px">📅 Lista de 15 dias</h3>
+    <button class="btn-whats" style="margin:0 0 10px;background:#e67e22" onclick="shareList('quinzenal')">📲 Compartilhar lista de 15 dias no WhatsApp</button>
+    <div id="listQuinzenal"></div>
+    <h3 style="margin:16px 0 8px">🗓️ Lista de 30 dias</h3>
+    <button class="btn-whats" style="margin:0 0 10px;background:#1b7a3d" onclick="shareList('mensal')">📲 Compartilhar lista de 30 dias no WhatsApp</button>
+    <div id="listMensal"></div>
+    <h3 style="margin:16px 0 8px">📦 Todos os produtos (<span id="countTodos">0</span>)</h3>
+    <button class="btn-whats" style="margin:0 0 10px;background:#e67e22" onclick="shareList('todos')">📲 Compartilhar lista completa no WhatsApp</button>
+    <div id="listTodos"></div>
+  </div>
+
+  <div id="view-compras" class="hidden">
+    <p class="note">Monte sua lista de compras aqui: nome, quantidade, unidade (kg, un...) e preço. Quando comprar, marque <b>✅ Comprado</b> — o item vai para o estoque com o preço e a quantidade salvos. Enquanto não marcar, fica <b>pendente</b>.</p>
+    <div class="card">
+      <h3 style="margin-bottom:2px">➕ Adicionar na lista de compras</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:6px">Preencha os campos abaixo — o preço pode ficar para a hora da compra.</p>
+      <label>Produto *</label><input id="cName" placeholder="Ex.: Arroz integral">
+      <div class="row2"><div><label>Quantidade *</label><input id="cQty" type="number" step="any" min="0.1" value="1"></div>
+      <div><label>Unidade</label><select id="cUnit"><option>un</option><option>kg</option><option>g</option><option>litro</option><option>ml</option><option>pacote</option><option>lata</option><option>pote</option><option>pé</option><option>maço</option></select></div></div>
+      <label>Preço (R$)</label><input id="cPrice" type="number" step="0.01" min="0" placeholder="0,00"><span class="hint">Opcional — pode preencher na hora da compra.</span>
+      <div style="height:10px"></div>
+      <button class="btn-primary" onclick="addCompra()">🛒 Adicionar à lista</button>
+    </div>
+    <h3 style="margin:14px 0 8px">⏳ Pendentes (<span id="countPend">0</span>)</h3>
+    <div id="listPendentes"></div>
+    <h3 style="margin:16px 0 8px">✅ Já comprados</h3>
+    <div id="listComprados"></div>
+  </div>
+
+  <div class="footer-actions">
+    <button onclick="exportJSON()">⬇️ Exportar backup (JSON)</button>
+    <button onclick="document.getElementById('importFile').click()">⬆️ Importar backup</button>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importJSON(event)">
+  </div>
+  <p class="note">Tudo fica salvo só no seu celular (navegador), funciona offline. Faça o backup de vez em quando para não perder a lista se trocar de aparelho.</p>
+</main>
+
+<button class="fab" onclick="openAdd()" aria-label="Adicionar produto">+</button>
+
+<!-- Modal preço da compra -->
+<div class="modal" id="modalPrice"><div class="sheet">
+  <h2 id="priceTitle">✅ Marcar como comprado</h2>
+  <p id="priceText" style="font-size:15px;line-height:1.5;margin:8px 0"></p>
+  <label>Preço pago (R$) *</label><input id="mPrice" type="number" step="0.01" min="0" placeholder="Ex.: 24,90">
+  <div style="height:14px"></div>
+  <button class="btn-primary" onclick="confirmPrice()">✅ Confirmar — ir para o estoque</button>
+  <div style="height:8px"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="closeModal('modalPrice')">Cancelar</button>
+</div></div>
+
+<!-- Modal de confirmação (substitui o confirm() nativo, que falha em alguns WebViews) -->, que falha em alguns WebViews) -->
+<div class="modal" id="modalConfirm"><div class="sheet">
+  <h2 id="confirmTitle">Confirmar</h2>
+  <p id="confirmText" style="font-size:15px;line-height:1.5;margin:8px 0 16px"></p>
+  <button class="btn-primary" id="confirmYes" style="background:#c0392b">Excluir</button>
+  <div style="height:8px"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="closeModal('modalConfirm')">Cancelar</button>
+</div></div>
+
+<!-- Modal lista (Em dia / Vencendo em breve) -->
+<div class="modal" id="modalList"><div class="sheet">
+  <h2 id="listTitle">Lista</h2>
+  <div id="listBody"></div>
+  <div style="height:10px"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="closeModal('modalList')">Fechar</button>
+</div></div>
+
+<!-- Modal adicionar / editar -->
+<div class="modal" id="modalForm"><div class="sheet">
+  <h2 id="formTitle">➕ Adicionar produto</h2>
+  <input type="hidden" id="fId">
+  <label>Nome do produto *</label><input id="fName" placeholder="Ex.: Arroz integral">
+  <div class="row2"><div><label>Categoria</label><select id="fCat"></select></div>
+  <div><label>Unidade</label><select id="fUnit"><option>kg</option><option>g</option><option>un</option><option>pacote</option><option>lata</option><option>pote</option><option>litro</option><option>ml</option><option>pé</option><option>maço</option></select></div></div>
+  <div class="row2"><div><label>Quantidade atual</label><input id="fQty" type="number" step="any" min="0" value="0"><span class="hint">Aceita peso fracionado — pode digitar 0,5 com vírgula.</span></div>
+  <div><label>Estoque mínimo *</label><input id="fMin" type="number" step="any" min="0" value="1"></div></div>
+  <div class="row2"><div><label>Preço atual (R$)</label><input id="fPrice" type="number" step="0.01" min="0" placeholder="0,00"></div>
+  <div><label>Local da última compra</label><input id="fLocal" placeholder="Ex.: Atacadão"></div></div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="fEssential" style="width:auto;padding:0"> ⭐ Sempre ter — produto essencial, com aviso mais cedo</label>
+  <label>Validade (opcional — pode deixar em branco)</label><input id="fExpiry" type="date">
+  <label>Foto do produto</label>
+  <input type="file" id="fPhoto" accept="image/*" capture="environment" onchange="handlePhoto(event)">
+<input type="file" id="photoPick" accept="image/*" capture="environment" class="hidden" onchange="handleCardPhoto(event)">
+  <div class="preview" id="photoPreview">📷</div>
+  <p class="note">Dica: na hora de comprar, tire a foto da embalagem — fica fácil achar o produto certo no mercado.</p>
+  <div style="height:14px"></div>
+  <button class="btn-primary" onclick="saveProduct()">💾 Salvar produto</button>
+  <div style="height:8px"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="closeModal('modalForm')">Cancelar</button>
+</div></div>
+
+<!-- Modal comprar -->
+<div class="modal" id="modalBuy"><div class="sheet">
+  <h2 id="buyTitle">🛒 Registrar compra</h2>
+  <input type="hidden" id="bId">
+  <label>Quantidade comprada</label><input id="bQty" type="number" step="any" min="0.1" value="1">
+  <label>Preço pago (R$) *</label><input id="bPrice" type="number" step="0.01" min="0" placeholder="Ex.: 24,90">
+  <label>Local da compra *</label><input id="bLocal" placeholder="Ex.: Atacadão, Assaí, mercado do bairro...">
+  <label>Data</label><input id="bDate" type="date">
+  <div style="height:14px"></div>
+  <button class="btn-primary" onclick="confirmBuy()">✅ Confirmar compra — atualizar estoque</button>
+  <div style="height:8px"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="closeModal('modalBuy')">Cancelar</button>
+</div></div>
+
+<!-- Modal histórico -->
+<div class="modal" id="modalHist"><div class="sheet">
+  <h2 id="histTitle">📈 Histórico de preços</h2>
+  <div id="histBody" class="hist"></div>
+  <div style="height:14px"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="closeModal('modalHist')">Fechar</button>
+</div></div>
+
+<script>
+const KEY='despensaEmDiaV1';
+const CATS=['Grãos e carboidratos','Proteínas','Verduras e legumes','Frutas','Laticínios e outros'];
+const WEEKLY=['Arroz integral','Feijão carioca','Ovos','Leite','Pão integral','Frango','Tomate','Cebola','Banana prata','Café'];
+const MONTHLY=['Azeite','Óleo de cozinha','Sal','Vinagre','Café','Farinha de trigo','Aveia','Macarrão','Amendoim','Molho de tomate','Sardinha em lata','Atum em lata'];
+const EMOJI={'Arroz integral':'🍚','Feijão carioca':'🫘','Feijão preto':'🫘','Lentilha':'🫘','Aveia':'🥣','Pão integral':'🍞','Tapioca':'🥞','Mandioca':'🥔','Batata-doce':'🍠','Inhame':'🥔','Macarrão':'🍝','Farinha de trigo':'🌾','Ovos':'🥚','Frango':'🍗','Carne moída':'🥩','Sardinha em lata':'🐟','Atum em lata':'🐟','Alface':'🥬','Couve':'🥬','Repolho':'🥬','Tomate':'🍅','Cenoura':'🥕','Abobrinha':'🥒','Chuchu':'🥒','Quiabo':'🌿','Cebola':'🧅','Alho':'🧄','Limão':'🍋','Maçã':'🍎','Pera':'🍐','Mamão':'🥭','Banana prata':'🍌','Laranja':'🍊','Abacate':'🥑','Iogurte natural':'🥛','Leite':'🥛','Amendoim':'🥜','Azeite':'🫗','Café':'☕','Óleo de cozinha':'🫗','Sal':'🧂','Vinagre':'🍶','Molho de tomate':'🥫'};
+let products=[], currentTab='estoque', tempPhoto=null;
+
+function seed(){let id=1;const s=(name,cat,qty,unit,min,essential,expiry)=>({id:id++,name,cat,qty,unit,min,price:null,local:'',photo:null,history:[],consumption:[],essential:!!essential,expiry:expiry||null});
+return [
+s('Arroz integral','Grãos e carboidratos',3,'kg',1,true),s('Feijão carioca','Grãos e carboidratos',2,'kg',0.5,true),s('Lentilha','Grãos e carboidratos',500,'g',200),s('Aveia','Grãos e carboidratos',500,'g',200),s('Pão integral','Grãos e carboidratos',2,'pacote',1,true,'2026-12-11'),s('Tapioca','Grãos e carboidratos',500,'g',200),s('Mandioca','Grãos e carboidratos',2,'kg',0.5),s('Batata-doce','Grãos e carboidratos',2,'kg',0.5),s('Inhame','Grãos e carboidratos',1,'kg',0.5),s('Macarrão','Grãos e carboidratos',1,'kg',0.5),s('Farinha de trigo','Grãos e carboidratos',1,'kg',0.5),
+s('Ovos','Proteínas',36,'un',12,true,'2026-12-28'),s('Frango','Proteínas',3.5,'kg',1),s('Carne moída','Proteínas',1.5,'kg',0.5),s('Sardinha em lata','Proteínas',6,'lata',2),s('Atum em lata','Proteínas',2,'lata',1),
+s('Alface','Verduras e legumes',2,'pé',1,'2026-12-10'),s('Couve','Verduras e legumes',2,'maço',1),s('Repolho','Verduras e legumes',1,'un',1),s('Tomate','Verduras e legumes',2,'kg',0.5,'2026-12-14'),s('Cenoura','Verduras e legumes',1.5,'kg',0.5),s('Abobrinha','Verduras e legumes',1,'kg',0.5),s('Chuchu','Verduras e legumes',1,'kg',0.5),s('Quiabo','Verduras e legumes',500,'g',200),s('Cebola','Verduras e legumes',1.5,'kg',0.5),s('Alho','Verduras e legumes',200,'g',100),s('Limão','Verduras e legumes',1,'kg',0.5),
+s('Maçã','Frutas',7,'un',3),s('Pera','Frutas',7,'un',3),s('Mamão','Frutas',3,'un',1,'2026-12-13'),s('Banana prata','Frutas',14,'un',6,'2026-12-12'),s('Laranja','Frutas',7,'un',3),s('Abacate','Frutas',3,'un',1),
+s('Iogurte natural','Laticínios e outros',7,'pote',2,'2026-12-15'),s('Leite','Laticínios e outros',2,'litro',1,true,'2026-12-12'),s('Amendoim','Laticínios e outros',500,'g',200),s('Azeite','Laticínios e outros',500,'ml',200),s('Café','Laticínios e outros',500,'g',200,true),s('Óleo de cozinha','Laticínios e outros',900,'ml',300),s('Sal','Laticínios e outros',1,'kg',0.5),s('Vinagre','Laticínios e outros',750,'ml',250),s('Molho de tomate','Laticínios e outros',1,'un',1)
+];}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){products=JSON.parse(raw);products.forEach(p=>{if(!p.consumption)p.consumption=[];if(p.essential===undefined)p.essential=['Arroz integral','Feijão carioca','Ovos','Café','Leite','Pão integral'].includes(p.name);if(!p.history)p.history=[];});return;}}catch(e){}products=seed();save();}
+function save(){localStorage.setItem(KEY,JSON.stringify(products));}
+function fmt(n){return (Math.round(n*100)/100).toString().replace('.',',');}
+function num(v){if(v==null||String(v).trim()==='')return 0;const n=Number(String(v).trim().replace(',','.'));return isNaN(n)?0:n;}
+function numOrNull(v){if(v==null||String(v).trim()==='')return null;const n=Number(String(v).trim().replace(',','.'));return isNaN(n)?null:n;}
+function money(v){return v==null||v===''?'—':'R$ '+Number(v).toFixed(2).replace('.',',');}
+function isLow(p){return Number(p.qty)<=Number(p.min);}
+function step(p){if(p.unit==='kg'||p.unit==='litro')return 0.5;if(p.unit==='g')return 50;if(p.unit==='ml')return 100;return 1;}
+function avgDaily(p){const logs=(p.consumption||[]).filter(l=>l.amount>0);if(!logs.length)return 0;const today=new Date();today.setHours(0,0,0,0);const first=new Date(Math.min(...logs.map(l=>new Date(l.date+'T00:00:00'))));const days=Math.max(1,Math.round((today-first)/86400000)+1);const total=logs.reduce((a,l)=>a+Number(l.amount||0),0);return total/days;}
+function daysLeft(p){const a=avgDaily(p);if(!a)return null;if(Number(p.qty)<=0)return 0;return Math.floor(Number(p.qty)/a);}
+function warnSoon(p){const d=daysLeft(p);if(d===null)return false;return d<=(p.essential?5:3);}
+function suggestedBuy(p){const a=avgDaily(p);let need;if(a>0){need=a*7-Number(p.qty);}else{need=Number(p.min)*2-Number(p.qty);}if(need<=0)return 0;const s=step(p);return Math.ceil(need/s)*s;}
+function isLowOrSoon(p){return isLow(p)||warnSoon(p);}
+function daysToExpiry(p){if(!p.expiry)return null;const today=new Date();today.setHours(0,0,0,0);const exp=new Date(p.expiry+'T00:00:00');return Math.round((exp-today)/86400000);}
+function expiryTxt(p){const d=daysToExpiry(p);if(d===null)return '';if(d<0)return '<div class="min" style="color:#c0392b;font-weight:700">⛔ Venceu há '+Math.abs(d)+' dia(s) — confira antes de usar</div>';if(d===0)return '<div class="min" style="color:#c0392b;font-weight:700">⚠️ Vence HOJE</div>';if(d<=3)return '<div class="min" style="color:#c0392b;font-weight:700">⚠️ Vence em '+d+' dia(s) ('+p.expiry.split('-').reverse().join('/')+')</div>';if(d<=7)return '<div class="min">⏰ Vence em '+d+' dias ('+p.expiry.split('-').reverse().join('/')+')</div>';return '<div class="min">Validade: '+p.expiry.split('-').reverse().join('/')+' (em '+d+' dias)</div>';}
+function suggestedBuyFor(p,days){const a=avgDaily(p);let need;if(a>0){need=a*days-Number(p.qty);}else{need=Number(p.min)*(days>=30?4:2)-Number(p.qty);}if(need<=0)return 0;const s=step(p);return Math.ceil(need/s)*s;}
+function isPerishable(p){if(['Frutas','Verduras e legumes'].includes(p.cat))return true;const d=daysToExpiry(p);return d!==null&&d<=7;}
+function perishableNames(){return products.filter(isPerishable).sort((a,b)=>(daysToExpiry(a)??99)-(daysToExpiry(b)??99)).map(p=>p.name);}
+function fifteenNames(){return products.filter(p=>!isPerishable(p)).map(p=>p.name);}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function expiringSoon(p){const d=daysToExpiry(p);return d!==null&&d<=7;}
+function expiryLabel(p){const d=daysToExpiry(p);if(d===null)return '';if(d<0)return '⛔ Venceu há '+Math.abs(d)+' dia(s)';if(d===0)return '⚠️ Vence HOJE';if(d===1)return '⏰ Vence amanhã';return '⏰ Vence em '+d+' dias';}
+function showExpiring(){
+  const list=products.filter(expiringSoon).sort((a,b)=>daysToExpiry(a)-daysToExpiry(b));
+  document.getElementById('listTitle').textContent='⏰ Vencem em breve ('+list.length+')';
+  document.getElementById('listBody').innerHTML=list.length?list.map(p=>'<div class="card low"><div class="top"><div class="photo">'+photoHTML(p)+'</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="qty"><b>'+fmt(p.qty)+' '+esc(p.unit)+'</b></div><div class="min" style="color:#c0392b;font-weight:700">'+expiryLabel(p)+' — validade '+p.expiry.split('-').reverse().join('/')+'</div></div></div><div class="controls"><button class="btn btn-buy" onclick="closeModal(\'modalList\');openBuy('+p.id+')">🛒 Comprar / Repor</button></div></div>').join(''):'<div class="empty">🎉 Nenhum produto vencendo nos próximos 7 dias.<br>Quando algum chegar perto da validade, ele aparece aqui sozinho.</div>';
+  document.getElementById('modalList').classList.add('open');
+}
+function showOkList(){
+  const list=products.filter(p=>!isLow(p)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  document.getElementById('listTitle').textContent='✅ Em dia — estoque acima do mínimo ('+list.length+')';
+  document.getElementById('listBody').innerHTML=list.length?list.map(p=>'<div class="card"><div class="top"><div class="photo">'+photoHTML(p)+'</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="qty"><b>'+fmt(p.qty)+' '+esc(p.unit)+'</b> <small>• mínimo: '+fmt(p.min)+' '+esc(p.unit)+'</small></div>'+expiryTxt(p)+'</div></div></div>').join(''):'<div class="empty">Nenhum produto em dia no momento.</div>';
+  document.getElementById('modalList').classList.add('open');
+}
+function showTab(t){currentTab=t;['estoque','precisa','historico','listas','compras'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==t);document.getElementById('tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x===t);});render();}
+function photoHTML(p){if(p.photo)return '<img src="'+p.photo+'" alt="">';return EMOJI[p.name]||'🥫';}
+function cardHTML(p){
+ const low=isLow(p);
+ const d=daysLeft(p);const soon=warnSoon(p);const sug=suggestedBuy(p);
+ const daysTxt=d===null?'':(d===0?'<div class="min" style="color:#c0392b;font-weight:700">⛔ Acabou — consumo médio '+fmt(avgDaily(p))+' '+esc(p.unit)+'/dia</div>':'<div class="min">⏳ Acaba em ~'+d+' dia(s) <small>(média '+fmt(avgDaily(p))+' '+esc(p.unit)+'/dia)</small></div>');
+ const expTxt=expiryTxt(p);
+ const sugTxt=(low||soon)&&sug>0?'<div class="min" style="color:#1b7a3d;font-weight:700">💡 Sugestão: comprar '+fmt(sug)+' '+esc(p.unit)+' para durar 1 semana</div>':'';
+ return '<div class="card'+((low||soon)?' low':'')+'"><div class="top"><div class="photo" onclick="pickPhoto('+p.id+')" title="Toque para tirar uma foto do produto" style="cursor:pointer">'+photoHTML(p)+'</div><div class="info"><h3>'+(p.essential?'⭐ ':'')+esc(p.name)+'</h3><div class="cat">'+esc(p.cat)+(p.essential?' • sempre ter':'')+'</div><div class="qty"><b>'+fmt(p.qty)+' '+esc(p.unit)+'</b> <small>• mínimo: '+fmt(p.min)+' '+esc(p.unit)+'</small></div>'+daysTxt+expTxt+sugTxt+'<div class="price">💰 '+money(p.price)+(p.local?' • 📍 '+esc(p.local):'')+'</div>'+(low?'<span class="badge-low">⚠️ PRECISA COMPRAR</span>':soon?'<span class="badge-low">⚠️ ACABA EM ~'+d+' DIAS</span>':'<span class="badge-ok">✅ Em dia</span>')+'</div></div>'
+ +'<div class="controls"><button class="btn btn-big btn-minus" onclick="adjust('+p.id+',-1)">−</button><button class="btn btn-big btn-plus" onclick="adjust('+p.id+',1)">+</button><button class="btn btn-buy" onclick="openBuy('+p.id+')">🛒 Comprar / Repor</button></div>'
+ +'<div class="actions"><button onclick="openHistory('+p.id+')">📈 Preços</button><button onclick="openEdit('+p.id+')">✏️ Editar</button><button onclick="removeProduct('+p.id+')">🗑️ Excluir</button></div></div>';
+}
+function render(){
+ const q=(document.getElementById('search').value||'').toLowerCase();
+ const cat=document.getElementById('filterCat').value;
+ const lows=products.filter(isLow);
+ document.getElementById('statTotal').textContent=products.length;
+ document.getElementById('statLow').textContent=lows.length;
+ document.getElementById('statOk').textContent=products.length-lows.length;
+ document.getElementById('statExp').textContent=products.filter(expiringSoon).length;
+ document.getElementById('badgeLow').textContent=lows.length;
+ const filtered=products.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!cat||p.cat===cat));
+ document.getElementById('listEstoque').innerHTML=filtered.length?filtered.map(cardHTML).join(''):'<div class="empty">Nenhum produto encontrado.<br>Toque no botão <b>+</b> para adicionar.</div>';
+ document.getElementById('alertPrecisa').textContent=lows.length?('⚠️ '+lows.length+' produto(s) no mínimo ou abaixo. Toque em "Comprar / Repor" para registrar a compra — o estoque atualiza sozinho.'):'🎉 Tudo em dia! Nenhum produto precisa comprar agora.';
+ const need=lows.concat(products.filter(p=>!isLow(p)&&warnSoon(p))).sort((a,b)=>(b.essential-a.essential)||((daysLeft(a)??99)-(daysLeft(b)??99)));
+ document.getElementById('listPrecisa').innerHTML=need.length?need.map(cardHTML).join(''):'<div class="empty">🎉 Nada para comprar agora.<br>Quando um produto chegar no mínimo — ou estiver para acabar em poucos dias — ele aparece aqui sozinho.</div>';
+ document.getElementById('statLow').textContent=need.length;document.getElementById('badgeLow').textContent=need.length;
+ const sat=new Date().getDay()===6;document.getElementById('feiraBanner').classList.toggle('hidden',!sat);
+ if(sat)document.getElementById('alertPrecisa').textContent='🛒 Hoje é sábado, dia de feira! Lista pronta com '+need.length+' item(ns) — incluindo os que acabam nos próximos dias.';
+ const withHist=products.filter(p=>p.history&&p.history.length);
+ const listHTML=(names,days,label)=>names.map(n=>products.find(x=>x.name===n)).filter(Boolean).map(p=>{const sug=suggestedBuyFor(p,days);const d=daysLeft(p);return '<div class="card'+(isLowOrSoon(p)?' low':'')+'"><div class="top"><div class="photo">'+photoHTML(p)+'</div><div class="info"><h3>'+(p.essential?'⭐ ':'')+esc(p.name)+'</h3><div class="qty"><b>'+fmt(p.qty)+' '+esc(p.unit)+'</b> <small>• mínimo: '+fmt(p.min)+' '+esc(p.unit)+'</small></div>'+(d!==null?'<div class="min">⏳ Acaba em ~'+d+' dia(s)</div>':'')+expiryTxt(p)+(sug>0?'<div class="min" style="color:#1b7a3d;font-weight:700">💡 Comprar '+fmt(sug)+' '+esc(p.unit)+' para '+label+'</div>':'<div class="min" style="color:#1b7a3d">✅ Quantidade boa para '+label+'</div>')+'</div></div><div class="controls"><button class="btn btn-big btn-minus" onclick="adjust('+p.id+',-1)">−</button><button class="btn btn-big btn-plus" onclick="adjust('+p.id+',1)">+</button><button class="btn btn-buy" onclick="openBuy('+p.id+')">🛒 Comprar / Repor</button></div></div>';}).join('');
+ document.getElementById('listSemanal').innerHTML=listHTML(perishableNames(),7,'a semana');
+ document.getElementById('listQuinzenal').innerHTML=listHTML(fifteenNames(),15,'15 dias');
+ document.getElementById('listMensal').innerHTML=listHTML(MONTHLY,30,'o mês');
+ document.getElementById('countTodos').textContent=products.length;
+ document.getElementById('listTodos').innerHTML=products.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(p=>{const sug=suggestedBuyFor(p,7);const d=daysLeft(p);return '<div class="card'+(isLowOrSoon(p)?' low':'')+'"><div class="top"><div class="photo">'+photoHTML(p)+'</div><div class="info"><h3>'+(p.essential?'⭐ ':'')+esc(p.name)+'</h3><div class="qty"><b>'+fmt(p.qty)+' '+esc(p.unit)+'</b> <small>• mínimo: '+fmt(p.min)+' '+esc(p.unit)+'</small></div>'+(d!==null?'<div class="min">⏳ Acaba em ~'+d+' dia(s)</div>':'')+expiryTxt(p)+(sug>0?'<div class="min" style="color:#1b7a3d;font-weight:700">💡 Comprar '+fmt(sug)+' '+esc(p.unit)+' para a semana</div>':'<div class="min" style="color:#1b7a3d">✅ Quantidade boa para a semana</div>')+'</div></div><div class="controls"><button class="btn btn-big btn-minus" onclick="adjust('+p.id+',-1)">−</button><button class="btn btn-big btn-plus" onclick="adjust('+p.id+',1)">+</button><button class="btn btn-buy" onclick="openBuy('+p.id+')">🛒 Comprar / Repor</button></div></div>';}).join('');
+ document.getElementById('listHistorico').innerHTML=withHist.length?withHist.map(p=>{
+   const h=p.history.slice(-2);const last=h[h.length-1];const prev=h.length>1?h[h.length-2]:null;
+   let varTxt='';if(prev&&last){const d=last.price-prev.price;varTxt=d>0?' <span class="up">▲ subiu '+money(Math.abs(d))+'</span>':d<0?' <span class="down">▼ baixou '+money(Math.abs(d))+'</span>':' <span>• mesmo preço</span>';}
+   return '<div class="card"><div class="top"><div class="photo">'+photoHTML(p)+'</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="price">Último: <b>'+money(last.price)+'</b> • '+esc(last.local||'')+' • '+esc(last.date||'')+varTxt+'</div><div class="min">'+p.history.length+' compra(s) registrada(s)</div></div></div><div class="actions"><button onclick="openHistory('+p.id+')">Ver histórico completo</button></div></div>';
+ }).join(''):'<div class="empty">Ainda não há histórico de preços.<br>Registre uma compra na aba "Precisa comprar" e o preço, o local e a data ficam salvos aqui.</div>';
+}
+function adjust(id,dir){const p=products.find(x=>x.id===id);if(!p)return;const amt=step(p);if(dir<0){if(!p.consumption)p.consumption=[];const today=new Date().toISOString().slice(0,10);p.consumption.push({date:today,amount:Math.min(amt,Number(p.qty))});if(p.consumption.length>60)p.consumption=p.consumption.slice(-60);}p.qty=Math.max(0,Math.round((Number(p.qty)+dir*amt)*100)/100);save();render();sbUpsert(p).then(()=>{save();});}
+function openAdd(){document.getElementById('formTitle').textContent='➕ Adicionar produto';document.getElementById('fId').value='';document.getElementById('fName').value='';document.getElementById('fQty').value='0';document.getElementById('fMin').value='1';document.getElementById('fPrice').value='';document.getElementById('fLocal').value='';document.getElementById('fPhoto').value='';document.getElementById('fEssential').checked=false;document.getElementById('fExpiry').value='';tempPhoto=null;document.getElementById('photoPreview').innerHTML='📷';document.getElementById('modalForm').classList.add('open');}
+function openEdit(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('formTitle').textContent='✏️ Editar produto';document.getElementById('fId').value=p.id;document.getElementById('fName').value=p.name;document.getElementById('fCat').value=p.cat;document.getElementById('fUnit').value=p.unit;document.getElementById('fQty').value=p.qty;document.getElementById('fMin').value=p.min;document.getElementById('fPrice').value=p.price==null?'':p.price;document.getElementById('fLocal').value=p.local||'';tempPhoto=p.photo;document.getElementById('fEssential').checked=!!p.essential;document.getElementById('fExpiry').value=p.expiry||'';document.getElementById('photoPreview').innerHTML=p.photo?'<img src="'+p.photo+'">':(EMOJI[p.name]||'📷');document.getElementById('modalForm').classList.add('open');}
+function saveProduct(){
+ const name=document.getElementById('fName').value.trim();if(!name){alert('Digite o nome do produto.');return;}
+ const id=document.getElementById('fId').value;
+ const data={name,cat:document.getElementById('fCat').value,unit:document.getElementById('fUnit').value,qty:num(document.getElementById('fQty').value),min:num(document.getElementById('fMin').value),price:numOrNull(document.getElementById('fPrice').value),local:document.getElementById('fLocal').value.trim(),photo:tempPhoto,essential:document.getElementById('fEssential').checked,expiry:document.getElementById('fExpiry').value||null};
+ let savedProd;if(id){savedProd=products.find(x=>x.id==id);Object.assign(savedProd,data);}else{savedProd=Object.assign({id:Date.now(),history:[],consumption:[]},data);products.push(savedProd);}
+ save();closeModal('modalForm');render();sbUpsert(savedProd).then(()=>{save();render();});
+}
+let confirmAction=null;
+function askConfirm(title,text,yesLabel,fn){document.getElementById('confirmTitle').textContent=title;document.getElementById('confirmText').textContent=text;const b=document.getElementById('confirmYes');b.textContent=yesLabel;confirmAction=fn;document.getElementById('modalConfirm').classList.add('open');}
+document.getElementById('confirmYes').addEventListener('click',()=>{closeModal('modalConfirm');if(confirmAction){const fn=confirmAction;confirmAction=null;fn();}});
+async function removeProduct(id){const p=products.find(x=>x.id===id);if(!p)return;askConfirm('Excluir produto?','Excluir "'+p.name+'" da despensa? Isso apaga em todos os celulares da família.','🗑️ Excluir',async ()=>{const ok=await sbDelete(p);products=products.filter(x=>x.id!==id);save();render();if(!ok&&p._inDb){alert('⚠️ Sem conexão com o banco agora — o item saiu da tela, mas pode reaparecer ao sincronizar. Tente excluir de novo com internet.');}});}
+function openBuy(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('bId').value=id;document.getElementById('buyTitle').textContent='🛒 Comprar — '+p.name;document.getElementById('bQty').value=Math.max(step(p),suggestedBuy(p)||step(p));document.getElementById('bPrice').value=p.price==null?'':p.price;document.getElementById('bLocal').value=p.local||'';document.getElementById('bDate').value=new Date().toISOString().slice(0,10);document.getElementById('modalBuy').classList.add('open');}
+function confirmBuy(){
+ const id=Number(document.getElementById('bId').value);const p=products.find(x=>x.id===id);if(!p)return;
+ const qty=num(document.getElementById('bQty').value);const price=num(document.getElementById('bPrice').value);const local=document.getElementById('bLocal').value.trim();const date=document.getElementById('bDate').value||new Date().toISOString().slice(0,10);
+ if(!qty||qty<=0){alert('Informe a quantidade comprada.');return;}
+ if(!price||price<=0){alert('Informe o preço pago — é assim que o histórico de preços é criado.');return;}
+ if(!local){alert('Informe onde comprou.');return;}
+ p.qty=Math.round((Number(p.qty)+qty)*100)/100;p.price=price;p.local=local;
+ if(!p.history)p.history=[];p.history.push({date,price,local,qty});
+ save();closeModal('modalBuy');render();sbUpsert(p).then(()=>{save();render();});alert('✅ Compra registrada! Estoque de '+p.name+' agora: '+fmt(p.qty)+' '+p.unit+'.');
+}
+function openHistory(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('histTitle').textContent='📈 '+p.name;
+ const h=(p.history||[]).slice().reverse();
+ document.getElementById('histBody').innerHTML=h.length?'<ul>'+h.map((e,i)=>{let v='';if(i<h.length-1){const prev=h[i+1];const d=e.price-prev.price;v=d>0?' <span class="up">▲ +'+money(Math.abs(d))+'</span>':d<0?' <span class="down">▼ −'+money(Math.abs(d))+'</span>':' <span>• igual</span>';}return '<li><span>'+esc(e.date)+' • '+esc(e.local)+'<br><small>'+fmt(e.qty)+' '+esc(p.unit)+' comprado(s)</small></span><b>'+money(e.price)+v+'</b></li>';}).join('')+'</ul>':'<p>Nenhuma compra registrada ainda para este produto.</p>';
+ document.getElementById('modalHist').classList.add('open');
+}
+function shareWhatsApp(){
+ const lows=products.filter(isLow);if(!lows.length){alert('Nada para comprar agora — tudo em dia! 🎉');return;}
+ const lines=['🛒 *Lista de compras — Mercado de Casa 🏡🏠*',''];
+ lows.forEach(p=>lines.push('• '+p.name+' — precisa de mais (tem '+fmt(p.qty)+' '+p.unit+', mínimo '+fmt(p.min)+' '+p.unit+')'+(p.price?' — último preço '+money(p.price):'')));
+ lines.push('','Feita no app Mercado de Casa 🏡🏠.');
+ window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');
+}
+function shareList(kind){if(kind==='todos'){const lines=['🛒 *Lista completa — Mercado de Casa 🏡🏠*',''];products.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).forEach(p=>{const st=isLow(p)?'⚠️ PRECISA COMPRAR':(expiringSoon(p)?'⏰ vence em breve':'✅ em dia');lines.push('• '+p.name+' — tem '+fmt(p.qty)+' '+p.unit+' ('+st+')');});lines.push('','Feita no app Mercado de Casa 🏡🏠.');window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');return;}
+const names=kind==='semanal'?perishableNames():kind==='quinzenal'?fifteenNames():MONTHLY;const days=kind==='semanal'?7:kind==='quinzenal'?15:30;const label=kind==='semanal'?'Lista semanal (perecíveis e hortifruti) — Mercado de Casa 🏡🏠':kind==='quinzenal'?'Lista de 15 dias — Mercado de Casa 🏡🏠':'Lista de 30 dias — Mercado de Casa 🏡🏠';const lines=['🛒 *'+label+'*',''];names.forEach(n=>{const p=products.find(x=>x.name===n);if(!p)return;const sug=suggestedBuyFor(p,days);lines.push('• '+p.name+' — tem '+fmt(p.qty)+' '+p.unit+(sug>0?' → comprar '+fmt(sug)+' '+p.unit:' (ok)'));});lines.push('','Feita no app Mercado de Casa 🏡🏠.');window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');}
+function exportJSON(){const blob=new Blob([JSON.stringify({app:'Mercado de Casa 🏡🏠',exported:new Date().toISOString(),products},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mercado-de-casa-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function importJSON(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const arr=Array.isArray(d)?d:d.products;if(!Array.isArray(arr)||!arr.length)throw new Error('vazio');if(!confirm('Importar '+arr.length+' produtos? Isso substitui a lista atual.'))return;products=arr;save();render();alert('✅ Backup importado!');}catch(e){alert('Arquivo inválido. Use um backup exportado por este app.');}};r.readAsText(f);ev.target.value='';}
+function handlePhoto(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,400/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);tempPhoto=c.toDataURL('image/jpeg',0.8);document.getElementById('photoPreview').innerHTML='<img src="'+tempPhoto+'">';};img.src=r.result;};r.readAsDataURL(f);}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ---- Lista de compras (tabela public.compras) ----
+let compras=[];
+async function sbComprasDown(){
+  try{
+    const res=await fetch(SB_URL+'/rest/v1/compras?select=*&order=created_at',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    compras=await res.json();renderCompras();return true;
+  }catch(e){return false;}
+}
+async function sbCompraSave(item,method){
+  try{
+    const body={name:item.name,qty:num(item.qty),unit:item.unit,price:item.price==null?null:num(item.price),bought:!!item.bought};
+    let res;
+    if(method==='PATCH'){res=await fetch(SB_URL+'/rest/v1/compras?id=eq.'+item.id,{method:'PATCH',headers:sbHeaders(),body:JSON.stringify(body)});}
+    else{res=await fetch(SB_URL+'/rest/v1/compras',{method:'POST',headers:sbHeaders(),body:JSON.stringify(body)});}
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const rows=await res.json();if(rows&&rows[0]&&rows[0].id)item.id=rows[0].id;
+    return true;
+  }catch(e){return false;}
+}
+async function sbCompraDelete(item){
+  try{const res=await fetch(SB_URL+'/rest/v1/compras?id=eq.'+item.id,{method:'DELETE',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});return res.ok;}catch(e){return false;}
+}
+async function addCompra(){
+  const name=document.getElementById('cName').value.trim();
+  const qty=Number(document.getElementById('cQty').value);
+  const unit=document.getElementById('cUnit').value;
+  const price=document.getElementById('cPrice').value===''?null:Number(document.getElementById('cPrice').value);
+  if(!name){alert('Digite o nome do produto.');return;}
+  if(!qty||qty<=0){alert('Informe a quantidade.');return;}
+  const item={name,qty,unit,price,bought:false};
+  compras.push(item);renderCompras();
+  await sbCompraSave(item,'POST');
+  document.getElementById('cName').value='';document.getElementById('cQty').value='1';document.getElementById('cPrice').value='';
+  renderCompras();
+}
+let priceTargetId=null;
+async function markBought(id){
+  const item=compras.find(x=>x.id===id||x===id);if(!item)return;
+  if(item.price==null){
+    priceTargetId=id;
+    document.getElementById('priceTitle').textContent='✅ Marcar como comprado';
+    document.getElementById('priceText').textContent='Quanto você pagou por '+item.name+' ('+fmt(item.qty)+' '+item.unit+')? O preço e a quantidade vão para o estoque.';
+    document.getElementById('mPrice').value='';
+    document.getElementById('modalPrice').classList.add('open');
+    return;
+  }
+  doMarkBought(item,item.price);
+}
+async function confirmPrice(){
+  const item=compras.find(x=>x.id===priceTargetId);if(!item)return;
+  const v=document.getElementById('mPrice').value;
+  if(v===''||num(v)<0){alert('Informe o preço pago.');return;}
+  closeModal('modalPrice');doMarkBought(item,num(v));
+}
+async function doMarkBought(item,price){
+  item.price=price;item.bought=true;
+  // Vai para o estoque: soma a quantidade e salva o preço
+  let prod=products.find(p=>p.name.toLowerCase()===item.name.toLowerCase());
+  const today=new Date().toISOString().slice(0,10);
+  if(prod){
+    prod.qty=Math.round((Number(prod.qty)+num(item.qty))*100)/100;
+    if(price!=null){prod.price=price;if(!prod.history)prod.history=[];prod.history.push({date:today,price,local:'Lista de compras',qty:num(item.qty)});}
+    await sbUpsert(prod);
+  }else{
+    prod={id:Date.now(),name:item.name,cat:'Outros',qty:num(item.qty),unit:item.unit,min:0,price:price,local:'',photo:null,expiry:null,essential:false,consumption:[],history:price!=null?[{date:today,price,local:'Lista de compras',qty:num(item.qty)}]:[]};
+    products.push(prod);await sbUpsert(prod);
+  }
+  save();await sbCompraSave(item,'PATCH');render();renderCompras();
+  alert('✅ '+item.name+' foi para o estoque! Quantidade e preço salvos.');
+}
+async function unmarkBought(id){const item=compras.find(x=>x.id===id);if(!item)return;item.bought=false;await sbCompraSave(item,'PATCH');renderCompras();}
+async function removeCompra(id){const item=compras.find(x=>x.id===id);if(!item)return;askConfirm('Remover da lista?','Remover "'+item.name+'" da lista de compras?','🗑️ Remover',async ()=>{await sbCompraDelete(item);compras=compras.filter(x=>x.id!==id);renderCompras();});}
+function renderCompras(){
+  const pend=compras.filter(c=>!c.bought);
+  const done=compras.filter(c=>c.bought);
+  document.getElementById('badgeCompras').textContent=pend.length;
+  document.getElementById('countPend').textContent=pend.length;
+  const card=c=>'<div class="card"><div class="top"><div class="info"><h3>'+esc(c.name)+'</h3><div class="qty"><b>'+fmt(c.qty)+' '+esc(c.unit)+'</b>'+(c.price!=null?' • 💰 '+money(c.price):' • preço a definir')+'</div></div></div><div class="controls">'+(c.bought?'<button class="btn btn-ghost" onclick="unmarkBought('+c.id+')">↩️ Voltar para pendente</button>':'<button class="btn btn-buy" onclick="markBought('+c.id+')">✅ Comprado — ir para o estoque</button>')+'<button class="btn btn-ghost" onclick="removeCompra('+c.id+')">🗑️ Remover</button></div></div>';
+  document.getElementById('listPendentes').innerHTML=pend.length?pend.map(card).join(''):'<div class="empty">Nenhum item pendente.<br>Adicione produtos acima para montar sua lista de compras.</div>';
+  document.getElementById('listComprados').innerHTML=done.length?done.map(card).join(''):'<div class="empty">Nada comprado ainda nesta lista.</div>';
+}
+// ---- Foto direto no cartão do produto (câmera ou galeria) ----
+let photoTargetId=null;
+function pickPhoto(id){photoTargetId=id;document.getElementById('photoPick').click();}
+function handleCardPhoto(ev){
+  const f=ev.target.files[0];if(!f||photoTargetId==null)return;
+  const p=products.find(x=>x.id===photoTargetId);if(!p)return;
+  const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,400/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);p.photo=c.toDataURL('image/jpeg',0.8);save();sbUpsert(p).then(()=>{save();});render();alert('📷 Foto de '+p.name+' salva!');};img.src=r.result;};r.readAsDataURL(f);ev.target.value='';
+}
+// ---- Sincronização com Supabase (banco na nuvem, compartilhado pela família) ----
+const SB_URL='https://gepggshkuwtsslavtefd.supabase.co';
+const SB_KEY='sb_publishable_wvSXKeenQZ0bQML1D5MFTg_T7MGukDB';
+let sbClient=null, sbOnline=false, sbSyncing=false;
+function setSyncStatus(txt){const el=document.getElementById('syncStatus');if(el)el.textContent=txt;}
+function sbHeaders(){return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};}
+function toDb(p){return {name:p.name,cat:p.cat,qty:Number(p.qty),unit:p.unit,min:Number(p.min),price:p.price==null?null:Number(p.price),local:p.local||'',photo:p.photo||null,expiry:p.expiry||null,essential:!!p.essential,consumption:p.consumption||[],history:p.history||[] };}
+function fromDb(r){return {id:r.id,_inDb:true,name:r.name,cat:r.cat,qty:Number(r.qty),unit:r.unit,min:Number(r.min),price:r.price==null?null:Number(r.price),local:r.local||'',photo:r.photo||null,expiry:r.expiry||null,essential:!!r.essential,consumption:r.consumption||[],history:r.history||[]};}
+async function sbDown(){
+  try{
+    const res=await fetch(SB_URL+'/rest/v1/produtos?select=*&order=id',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const rows=await res.json();
+    if(Array.isArray(rows)&&rows.length){
+      products=rows.map(fromDb);save();sbOnline=true;setSyncStatus('☁️ Sincronizado — dados no banco, igual em todos os celulares da família');
+      return true;
+    }
+    // tabela vazia: subir o que está no celular (lista inicial ou edições)
+    if(products.length){for(const prod of products){await sbUpsert(prod);}sbOnline=true;setSyncStatus('☁️ Sincronizado — dados no banco, igual em todos os celulares da família');return true;}
+    return false;
+  }catch(e){sbOnline=false;setSyncStatus('📴 Offline — salvo no celular, sincroniza quando voltar a internet');return false;}
+}
+async function sbUpsert(prod){
+  if(!sbOnline&&!navigator.onLine)return false;
+  try{
+    const body=toDb(prod);
+    let res;
+    if(prod.id&&String(prod.id).length<=10&&Number(prod.id)<1000000000000&&prod._inDb){
+      res=await fetch(SB_URL+'/rest/v1/produtos?id=eq.'+prod.id,{method:'PATCH',headers:sbHeaders(),body:JSON.stringify(body)});
+    }else{
+      res=await fetch(SB_URL+'/rest/v1/produtos',{method:'POST',headers:sbHeaders(),body:JSON.stringify(body)});
+    }
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const rows=await res.json();
+    if(rows&&rows[0]&&rows[0].id){prod.id=rows[0].id;prod._inDb=true;}
+    sbOnline=true;setSyncStatus('☁️ Sincronizado — dados no banco, igual em todos os celulares da família');
+    return true;
+  }catch(e){sbOnline=false;setSyncStatus('📴 Offline — salvo no celular, sincroniza quando voltar a internet');return false;}
+}
+async function sbDelete(prod){
+  if(!prod._inDb)return true;
+  try{const res=await fetch(SB_URL+'/rest/v1/produtos?id=eq.'+prod.id,{method:'DELETE',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});if(!res.ok)throw new Error('HTTP '+res.status);return true;}catch(e){return false;}
+}
+async function sbInit(){
+  const hadLocal=products.length>0;
+  const down=await sbDown();
+  if(!down&&hadLocal){ // primeira vez sem rede ou tabela vazia sem subir: tenta subir em segundo plano
+    setSyncStatus('📴 Offline — salvo no celular, sincroniza quando voltar a internet');
+  }
+  // Tempo real: quando outro celular muda algo, atualiza aqui sozinho
+  try{
+    if(window.supabase){
+      sbClient=window.supabase.createClient(SB_URL,SB_KEY);
+      sbClient.channel('mercado-produtos').on('postgres_changes',{event:'*',schema:'public',table:'produtos'},async ()=>{const before=document.activeElement;await sbDown();render();if(before&&before.focus)before.focus();}).subscribe();
+    }
+  }catch(e){}
+  await sbComprasDown();
+  render();
+}
+// init
+document.getElementById('fCat').innerHTML=CATS.map(c=>'<option>'+c+'</option>').join('');
+document.getElementById('filterCat').innerHTML='<option value="">Todas</option>'+CATS.map(c=>'<option>'+c+'</option>').join('');
+load();render();sbInit();
+</script>
+</body>
+</html>
