@@ -246,7 +246,7 @@ main h3{font-size:16px;margin:18px 0 8px}
 
 <script>
 const KEY='despensaEmDiaV1';
-const CATS=['Grãos e carboidratos','Proteínas','Verduras e legumes','Frutas','Laticínios e outros'];
+const CATS=['Grãos e carboidratos','Proteínas','Carnes e proteínas','Verduras e legumes','Frutas','Despensa','Laticínios e outros','Cuidados pessoais','Produtos de limpeza'];
 const WEEKLY=['Arroz integral','Feijão carioca','Ovos','Leite','Pão integral','Frango','Tomate','Cebola','Banana prata','Café'];
 const MONTHLY=['Azeite','Óleo de cozinha','Sal','Vinagre','Café','Farinha de trigo','Aveia','Macarrão','Amendoim','Molho de tomate','Sardinha em lata','Atum em lata'];
 const EMOJI={'Arroz integral':'🍚','Feijão carioca':'🫘','Feijão preto':'🫘','Lentilha':'🫘','Aveia':'🥣','Pão integral':'🍞','Tapioca':'🥞','Mandioca':'🥔','Batata-doce':'🍠','Inhame':'🥔','Macarrão':'🍝','Farinha de trigo':'🌾','Ovos':'🥚','Frango':'🍗','Carne moída':'🥩','Sardinha em lata':'🐟','Atum em lata':'🐟','Alface':'🥬','Couve':'🥬','Repolho':'🥬','Tomate':'🍅','Cenoura':'🥕','Abobrinha':'🥒','Chuchu':'🥒','Quiabo':'🌿','Cebola':'🧅','Alho':'🧄','Limão':'🍋','Maçã':'🍎','Pera':'🍐','Mamão':'🥭','Banana prata':'🍌','Laranja':'🍊','Abacate':'🥑','Iogurte natural':'🥛','Leite':'🥛','Amendoim':'🥜','Azeite':'🫗','Café':'☕','Óleo de cozinha':'🫗','Sal':'🧂','Vinagre':'🍶','Molho de tomate':'🥫'};
@@ -276,7 +276,7 @@ function isLowOrSoon(p){return isLow(p)||warnSoon(p);}
 function daysToExpiry(p){if(!p.expiry)return null;const today=new Date();today.setHours(0,0,0,0);const exp=new Date(p.expiry+'T00:00:00');return Math.round((exp-today)/86400000);}
 function expiryTxt(p){const d=daysToExpiry(p);if(d===null)return '';if(d<0)return '<div class="min" style="color:#c0392b;font-weight:700">⛔ Venceu há '+Math.abs(d)+' dia(s) — confira antes de usar</div>';if(d===0)return '<div class="min" style="color:#c0392b;font-weight:700">⚠️ Vence HOJE</div>';if(d<=3)return '<div class="min" style="color:#c0392b;font-weight:700">⚠️ Vence em '+d+' dia(s) ('+p.expiry.split('-').reverse().join('/')+')</div>';if(d<=7)return '<div class="min">⏰ Vence em '+d+' dias ('+p.expiry.split('-').reverse().join('/')+')</div>';return '<div class="min">Validade: '+p.expiry.split('-').reverse().join('/')+' (em '+d+' dias)</div>';}
 function suggestedBuyFor(p,days){const a=avgDaily(p);let need;if(a>0){need=a*days-Number(p.qty);}else{need=Number(p.min)*(days>=30?4:2)-Number(p.qty);}if(need<=0)return 0;const s=step(p);return Math.ceil(need/s)*s;}
-function isPerishable(p){if(['Frutas','Verduras e legumes'].includes(p.cat))return true;const d=daysToExpiry(p);return d!==null&&d<=7;}
+function isPerishable(p){if(['Frutas','Verduras e legumes','Carnes e proteínas'].includes(p.cat))return true;const d=daysToExpiry(p);return d!==null&&d<=7;}
 function perishableNames(){return products.filter(isPerishable).sort((a,b)=>(daysToExpiry(a)??99)-(daysToExpiry(b)??99)).map(p=>p.name);}
 function fifteenNames(){return products.filter(p=>!isPerishable(p)).map(p=>p.name);}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
